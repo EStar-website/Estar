@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estar Premium Services — Malta's trusted partner for premium hospitality cleaning. Hotels, Airbnb properties and private residences in Sliema.">
+  <title>Estar Premium Services | Sliema, Malta</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── Reset ─────────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ─── Tokens ─────────────────────────────────────────── */
+    :root {
+      --navy:        #1c2244;
+      --navy-mid:    #202848;
+      --navy-light:  #272e58;
+      --gold:        #C9A84C;
+      --gold-bright: #E2C470;
+      --gold-dim:    #A8862E;
+      --cream:       #EDE8DC;
+      --muted:       rgba(237,232,220,0.55);
+      --border:      rgba(201,168,76,0.15);
+    }
+
+    /* ─── Leather base ───────────────────────────────────── */
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--cream);
+      background-color: var(--navy);
+      overflow-x: hidden;
+      /* Fine crosshatch grain — the leather weave */
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.018) 0px,
+          rgba(255,255,255,0.018) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255,255,255,0.018) 0px,
+          rgba(255,255,255,0.018) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      background-size: 4px 4px;
+    }
+
+    /* SVG noise layer — micro grain on top of the weave */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.055;
+    }
+
+    /* Everything above the noise */
+    nav, main, footer { position: relative; z-index: 1; }
+
+    /* ─── Skip link (a11y) ───────────────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      padding: 12px 20px;
+      background: var(--navy-mid);
+      color: var(--gold-bright);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--gold);
+      z-index: 9999;
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* ─── Focus visible ──────────────────────────────────── */
+    :focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 3px;
+    }
+
+    .form-group input:focus-visible,
+    .form-group select:focus-visible,
+    .form-group textarea:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 0;
+      border-color: rgba(201,168,76,0.55);
+    }
+
+    /* ─── Utilities ──────────────────────────────────────── */
+    .gold-rule {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto;
+    }
+    .gold-rule--left { margin: 0; }
+
+    .label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      /* Use gold-bright for contrast on small text — passes WCAG AA */
+      color: var(--gold-bright);
+      opacity: 0.85;
+    }
+
+    .section-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 100px 56px;
+    }
+
+    @media (max-width: 768px) {
+      .section-wrap { padding: 72px 24px; }
+    }
+
+    /* ─── Navigation ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 22px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(28,34,68,0.97) 60%, transparent);
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-logo {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .nav-logo-name {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 55%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-logo-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.55rem;
+      font-weight: 400;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-cta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 11px 28px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .nav-cta:hover {
+      background: rgba(201,168,76,0.09);
+      border-color: rgba(201,168,76,0.45);
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+    }
+
+    /* ─── Hero ───────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 140px 32px 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 500px;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.045) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-fade {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 180px;
+      background: linear-gradient(transparent, var(--navy));
+      pointer-events: none;
+    }
+
+    /* Hero logo image — no border, no shadow, seamless on matching leather bg */
+    .hero-logo {
+      width: clamp(260px, 55vw, 520px);
+      display: block;
+      /* Hard edges would show the JPEG boundary — mask fades them out */
+      -webkit-mask-image:
+        radial-gradient(
+          ellipse 88% 82% at 50% 50%,
+          black 55%,
+          transparent 100%
+        );
+      mask-image:
+        radial-gradient(
+          ellipse 88% 82% at 50% 50%,
+          black 55%,
+          transparent 100%
+        );
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 52px;
+    }
+
+    .btn-gold {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: linear-gradient(110deg, var(--gold), var(--gold-bright) 50%, var(--gold));
+      background-size: 200% 100%;
+      border: none;
+      padding: 15px 42px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-position 0.45s ease, transform 0.2s;
+    }
+
+    .btn-gold:hover {
+      background-position: 100% 0;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 15px 42px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(201,168,76,0.07);
+      border-color: rgba(201,168,76,0.5);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.35;
+    }
+
+    .hero-scroll-hint span {
+      font-size: 0.58rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.35; transform: scaleY(1); }
+      50% { opacity: 0.7; transform: scaleY(1.08); }
+    }
+
+    /* ─── Section header shared ──────────────────────────── */
+    .s-head { text-align: center; }
+    .s-head .label { display: block; margin-bottom: 10px; }
+
+    .s-title {
+      font-family: 'Cormorant Garant', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .s-title em { font-style: italic; color: var(--gold-bright); }
+
+    .s-intro {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 20px auto 0;
+    }
+
+    /* ─── Services ───────────────────────────────────────── */
+    .services { border-top: 1px solid var(--border); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 64px;
+      border: 1px solid var(--border);
+    }
+
+    .svc-card {
+      padding: 48px 34px;
+      border-right: 1px solid var(--border);
+      background: rgba(18,22,50,0.7);
+      transition: background 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .svc-card:last-child { border-right: none; }
+
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .svc-card:hover { background: rgba(28,33,68,0.85); }
+    .svc-card:hover::before { transform: scaleX(1); }
+
+    .svc-num {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.32em;
+      color: var(--gold-bright);
+      opacity: 0.5;
+      display: block;
+      margin-bottom: 22px;
+    }
+
+    .svc-icon {
+      width: 40px; height: 40px;
+      margin-bottom: 22px;
+      display: block;
+    }
+
+    .svc-name {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .svc-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .svc-card:nth-child(2) { border-right: none; }
+      /* Cards 3 & 4: use box-shadow instead of border-top to avoid doubling the grid's outer border */
+      .svc-card:nth-child(3),
+      .svc-card:nth-child(4) {
+        box-shadow: inset 0 1px 0 0 var(--border);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .svc-card { border-right: none; }
+      .svc-card:not(:first-child) { box-shadow: inset 0 1px 0 0 var(--border); }
+    }
+
+    /* ─── Why Estar ──────────────────────────────────────── */
+    .why { border-top: 1px solid var(--border); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 52px;
+      margin-top: 64px;
+    }
+
+    .why-item { text-align: center; }
+
+    .why-icon {
+      width: 46px; height: 46px;
+      margin: 0 auto 20px;
+      display: block;
+    }
+
+    .why-item h3 {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .why-item p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .why-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    }
+
+    @media (max-width: 520px) {
+      .why-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* ─── About ──────────────────────────────────────────── */
+    .about { border-top: 1px solid var(--border); }
+
+    .about-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 100px 56px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 88px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      top: -14px; right: -14px;
+      bottom: 14px; left: 14px;
+      border: 1px solid rgba(201,168,76,0.22);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .about-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      position: relative;
+      z-index: 1;
+      filter: sepia(12%) saturate(0.85) brightness(0.88) contrast(1.05);
+    }
+
+    .about-text-block .label { display: block; margin-bottom: 10px; }
+    .about-text-block .s-title { text-align: left; }
+    .about-text-block .gold-rule--left { margin-bottom: 28px; margin-top: 14px; }
+
+    .about-body {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .about-body strong { color: var(--cream); font-weight: 400; }
+    .about-body + .about-body { margin-top: 18px; }
+
+    .about-sig {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .about-sig-name {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.22rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+    }
+
+    .about-sig-role {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    @media (max-width: 900px) {
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 56px;
+        padding: 72px 24px;
+      }
+      .about-img-wrap { max-width: 340px; }
+    }
+
+    /* ─── Contact ────────────────────────────────────────── */
+    .contact { border-top: 1px solid var(--border); }
+
+    .contact-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 100px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 88px;
+    }
+
+    .contact-info .label { display: block; margin-bottom: 10px; }
+
+    .contact-info h2 {
+      font-family: 'Cormorant Garant', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .contact-info h2 em { font-style: italic; color: var(--gold-bright); }
+
+    .contact-info .gold-rule--left { margin: 14px 0 36px; }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .contact-detail svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+      opacity: 0.65;
+    }
+
+    .contact-detail-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .contact-detail-text a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .contact-detail-text a:hover { opacity: 0.75; }
+
+    /* Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      /* gold-bright passes WCAG AA at this size */
+      color: var(--gold-bright);
+      opacity: 0.8;
+    }
+
+    .req-star {
+      color: var(--gold-bright);
+      margin-left: 3px;
+      font-size: 0.65rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--cream);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.18);
+      padding: 13px 18px;
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(237,232,220,0.22);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(201,168,76,0.55);
+    }
+
+    /* Custom select arrow */
+    .form-group select {
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1L6 7L11 1' stroke='%23C9A84C' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    .form-group select option {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    /* Form success state */
+    .form-success {
+      display: none;
+      padding: 20px 24px;
+      border: 1px solid rgba(201,168,76,0.35);
+      background: rgba(201,168,76,0.06);
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--gold-bright);
+      text-align: center;
+    }
+
+    .form-success.visible { display: block; }
+    .contact-form.submitted { display: none; }
+
+    @media (max-width: 900px) {
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 56px;
+        padding: 72px 24px;
+      }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ─── Footer ─────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--gold);
+      opacity: 0.6;
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .footer-copy {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      opacity: 0.45;
+    }
+
+    @media (max-width: 768px) {
+      footer {
+        padding: 28px 24px;
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════ -->
+  <nav aria-label="Main navigation">
+    <a href="#top" class="nav-logo" aria-label="Estar Premium Services — home">
+      <span class="nav-logo-name">Estar</span>
+      <span class="nav-logo-sub">Premium Services</span>
+    </a>
+    <a href="#contact" class="nav-cta">Request a Quote</a>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════════
+         HERO
+    ═══════════════════════════════════ -->
+    <section class="hero" id="top" aria-label="Welcome to Estar Premium Services">
+      <h1>
+        <img
+          src="Visitenkarte vorne.jpg"
+          alt="Estar Premium Services — a fresh new breeze"
+          class="hero-logo"
+        >
+      </h1>
+      <div class="hero-actions">
+        <a href="#services" class="btn-outline">Our Services</a>
+        <a href="#contact" class="btn-gold">Get in Touch</a>
+      </div>
+      <div class="hero-fade" aria-hidden="true"></div>
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════
+         SERVICES
+    ═══════════════════════════════════ -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="section-wrap">
+        <div class="s-head">
+          <span class="label">What We Offer</span>
+          <h2 class="s-title" id="services-title">Services Tailored to <em>Perfection</em></h2>
+          <div class="gold-rule"></div>
+          <p class="s-intro">From rapid guest turnovers to seasonal deep cleans, Estar delivers consistent, hotel-standard results — every single time.</p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="svc-card">
+            <span class="svc-num">01</span>
+            <svg class="svc-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M28 8C31.5 10.5 34 14.5 34 19C34 26.2 28.2 32 21 32" stroke="#C9A84C" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M12 32C8.5 29.5 6 25.5 6 21C6 13.8 11.8 8 19 8" stroke="#C9A84C" stroke-width="1.1" stroke-linecap="round"/>
+              <polyline points="24,6 28,10 24,14" stroke="#C9A84C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="16,26 12,30 16,34" stroke="#C9A84C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="svc-name">Turnover Cleaning</h3>
+            <p class="svc-desc">Swift, meticulous cleaning between guest stays. We reset your property to five-star standard — fresh linen, restocked essentials, spotless throughout — ready before your next arrival.</p>
+          </article>
+
+          <article class="svc-card">
+            <span class="svc-num">02</span>
+            <svg class="svc-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="6" y="9" width="28" height="24" rx="1" stroke="#C9A84C" stroke-width="1.1"/>
+              <path d="M6 16H34" stroke="#C9A84C" stroke-width="1.1"/>
+              <path d="M14 6V12M26 6V12" stroke="#C9A84C" stroke-width="1.1" stroke-linecap="round"/>
+              <rect x="12" y="21" width="5" height="5" rx="0.5" stroke="#C9A84C" stroke-width="1"/>
+              <rect x="23" y="21" width="5" height="5" rx="0.5" stroke="#C9A84C" stroke-width="1"/>
+            </svg>
+            <h3 class="svc-name">Regular Service</h3>
+            <p class="svc-desc">Scheduled weekly or monthly maintenance keeping your property in pristine condition year-round. Flexible plans built precisely around your requirements and calendar.</p>
+          </article>
+
+          <article class="svc-card">
+            <span class="svc-num">03</span>
+            <svg class="svc-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 6V14M20 26V34M6 20H14M26 20H34" stroke="#C9A84C" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M10.1 10.1L15.8 15.8M24.2 24.2L29.9 29.9M29.9 10.1L24.2 15.8M15.8 24.2L10.1 29.9" stroke="#C9A84C" stroke-width="1.1" stroke-linecap="round"/>
+              <circle cx="20" cy="20" r="4" stroke="#C9A84C" stroke-width="1.1"/>
+            </svg>
+            <h3 class="svc-name">Deep Cleaning</h3>
+            <p class="svc-desc">Thorough seasonal or post-event cleaning covering every surface, fixture and fitting. The complete, comprehensive reset your property truly deserves.</p>
+          </article>
+
+          <article class="svc-card">
+            <span class="svc-num">04</span>
+            <svg class="svc-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="13" height="13" stroke="#C9A84C" stroke-width="1.1"/>
+              <rect x="21" y="6" width="13" height="13" stroke="#C9A84C" stroke-width="1.1"/>
+              <rect x="6" y="21" width="13" height="13" stroke="#C9A84C" stroke-width="1.1"/>
+              <path d="M27.5 19V27M23 23H32" stroke="#C9A84C" stroke-width="1.1" stroke-linecap="round"/>
+            </svg>
+            <h3 class="svc-name">Add-on Services</h3>
+            <p class="svc-desc">Laundry &amp; linen management, maintenance coordination, key handover, and bespoke hospitality support — all managed under one trusted, reliable roof.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════
+         WHY ESTAR
+    ═══════════════════════════════════ -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="section-wrap">
+        <div class="s-head">
+          <span class="label">Why Estar</span>
+          <h2 class="s-title" id="why-title">The <em>Standard</em> Your Property Deserves</h2>
+          <div class="gold-rule"></div>
+        </div>
+
+        <div class="why-grid">
+
+          <div class="why-item">
+            <svg class="why-icon" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+              <path d="M23 5L27.9 17.3H41L30.5 24.7L34.4 37L23 29.6L11.6 37L15.5 24.7L5 17.3H18.1L23 5Z" stroke="#C9A84C" stroke-width="1.1" stroke-linejoin="round"/>
+            </svg>
+            <h3>Premium Quality</h3>
+            <p>Hotel-standard results with every clean. We hold ourselves to the highest bar so your guests always arrive to something exceptional.</p>
+          </div>
+
+          <div class="why-item">
+            <svg class="why-icon" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+              <circle cx="23" cy="23" r="15" stroke="#C9A84C" stroke-width="1.1"/>
+              <path d="M23 13V23L29 29" stroke="#C9A84C" stroke-width="1.1" stroke-linecap="round"/>
+            </svg>
+            <h3>Always Reliable</h3>
+            <p>Punctual, consistent and professional. Our trained teams show up on time, every time — so you never have to worry about a guest arrival.</p>
+          </div>
+
+          <div class="why-item">
+            <svg class="why-icon" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+              <path d="M11 37V19L23 11L35 19V37" stroke="#C9A84C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="18" y="26" width="10" height="11" stroke="#C9A84C" stroke-width="1.1"/>
+            </svg>
+            <h3>Hospitality Specialists</h3>
+            <p>We understand the pace and expectations of hospitality. Estar was built specifically for hotels and short-term rentals in Malta.</p>
+          </div>
+
+          <div class="why-item">
+            <svg class="why-icon" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+              <path d="M23 10C23 10 33 16 33 24C33 30 28.5 35 23 35C17.5 35 13 30 13 24C13 16 23 10 23 10Z" stroke="#C9A84C" stroke-width="1.1"/>
+              <path d="M23 18V26M19 22H27" stroke="#C9A84C" stroke-width="1.1" stroke-linecap="round"/>
+            </svg>
+            <h3>Long-term Partners</h3>
+            <p>We build lasting relationships, not one-off jobs. Retainer clients enjoy priority scheduling, consistent teams, and personal service.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════
+         ABOUT
+    ═══════════════════════════════════ -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-inner">
+
+        <div class="about-img-wrap">
+          <img
+            src="esther-schoner.jpg"
+            alt="Esther Schoner, Founder and Managing Director of Estar Premium Services"
+            class="about-img"
+            loading="lazy"
+            width="380"
+          >
+        </div>
+
+        <div class="about-text-block">
+          <span class="label">About</span>
+          <h2 class="s-title" id="about-title">The Person <em>Behind</em> the Service</h2>
+          <div class="gold-rule gold-rule--left"></div>
+
+          <p class="about-body">
+            Estar was founded with a simple but powerful belief: <strong>premium properties deserve premium care.</strong> Based in the heart of Sliema, we serve Malta's most discerning hotels, Airbnb hosts and private clients — bringing five-star consistency to every clean.
+          </p>
+          <p class="about-body">
+            Behind every service is a genuine commitment to reliability, discretion and attention to detail. We don't simply clean spaces — we help your guests arrive to something that feels truly <strong>special</strong>.
+          </p>
+
+          <div class="about-sig">
+            <div class="about-sig-name">Esther Schoner</div>
+            <div class="about-sig-role">Founder &amp; Managing Director</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════
+         CONTACT
+    ═══════════════════════════════════ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-inner">
+
+        <div class="contact-info">
+          <span class="label">Contact</span>
+          <h2 id="contact-title">Let's Discuss <em>Your</em> Property</h2>
+          <div class="gold-rule gold-rule--left"></div>
+
+          <div class="contact-detail">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1C5.2 1 3 3.2 3 6C3 9.5 8 15 8 15C8 15 13 9.5 13 6C13 3.2 10.8 1 8 1Z" stroke="#C9A84C" stroke-width="1"/>
+              <circle cx="8" cy="6" r="2" stroke="#C9A84C" stroke-width="1"/>
+            </svg>
+            <p class="contact-detail-text">
+              37 Hughes Hallet Street<br>
+              Sliema SLM 3144, Malta
+            </p>
+          </div>
+
+          <div class="contact-detail">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="4" width="12" height="9" rx="1" stroke="#C9A84C" stroke-width="1"/>
+              <path d="M2 5L8 9.5L14 5" stroke="#C9A84C" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+            <p class="contact-detail-text">
+              <a href="mailto:esther@estarmalta.com">esther@estarmalta.com</a>
+            </p>
+          </div>
+
+          <div class="contact-detail">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 3C3 3 5 3.5 5.5 5.5C6 7 4.5 7.5 4.5 8.5C4.5 9.5 6.5 11.5 7.5 11.5C8.5 11.5 9 10 10.5 10.5C12 11 13 13 13 13C13 13 11.5 14 10.5 14C7 14 2 9 2 6C2 5 3 3 3 3Z" stroke="#C9A84C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="contact-detail-text">
+              <a href="tel:+35699057810">+356 9905 7810</a>
+            </p>
+          </div>
+
+          <div class="contact-detail">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" stroke="#C9A84C" stroke-width="1"/>
+              <path d="M2 8H14M8 2C8 2 6 5 6 8C6 11 8 14 8 14M8 2C8 2 10 5 10 8C10 11 8 14 8 14" stroke="#C9A84C" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+            <p class="contact-detail-text">
+              <a href="https://www.estarmalta.com" target="_blank" rel="noopener">www.estarmalta.com</a>
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="form-success" id="form-success" role="alert">
+            Thank you — your enquiry has been received. Esther will be in touch shortly.
+          </div>
+
+          <form
+            class="contact-form"
+            id="contact-form"
+            aria-label="Enquiry form"
+            novalidate
+          >
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name <span class="req-star" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Full name" required autocomplete="name" aria-required="true">
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address <span class="req-star" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email" aria-required="true">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone (optional)</label>
+              <input type="tel" id="phone" name="phone" placeholder="+356 …" autocomplete="tel">
+            </div>
+
+            <div class="form-group">
+              <label for="service">Service Required</label>
+              <select id="service" name="service">
+                <option value="" disabled selected>Select a service…</option>
+                <option>Turnover Cleaning</option>
+                <option>Regular Service</option>
+                <option>Deep Cleaning</option>
+                <option>Add-on Services</option>
+                <option>Not sure — need advice</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell us about your property and requirements…"></textarea>
+            </div>
+
+            <button type="submit" class="btn-gold" style="align-self: flex-start; border: none; cursor: pointer;">
+              Send Enquiry
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════ -->
+  <footer>
+    <span class="footer-brand">Estar</span>
+    <span class="footer-tagline">a fresh new breeze</span>
+    <span class="footer-copy">© 2026 Estar Premium Services &nbsp;·&nbsp; Sliema, Malta</span>
+  </footer>
+
+  <script>
+    // Form: open mail client and show success message
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name    = this.name.value.trim();
+      const email   = this.email.value.trim();
+      const phone   = this.phone.value.trim();
+      const service = this.service.value;
+      const message = this.message.value.trim();
+
+      if (!name || !email) return;
+
+      const body = [
+        'Name: ' + name,
+        'Email: ' + email,
+        phone   ? 'Phone: ' + phone   : '',
+        service ? 'Service: ' + service : '',
+        message ? '\nMessage:\n' + message : ''
+      ].filter(Boolean).join('\n');
+
+      const mailto = 'mailto:esther@estarmalta.com'
+        + '?subject=' + encodeURIComponent('Website Enquiry — ' + name)
+        + '&body='    + encodeURIComponent(body);
+
+      window.location.href = mailto;
+
+      // Show success state regardless (mail client may open in background)
+      this.classList.add('submitted');
+      document.getElementById('form-success').classList.add('visible');
+    });
+  </script>
+
+</body>
+</html>
